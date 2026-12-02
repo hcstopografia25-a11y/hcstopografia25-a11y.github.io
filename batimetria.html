@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Levantamento batimétrico em Santa Luzia/MG | HCS Topografia</title><meta name="description" content="Levantamento batimétrico em Santa Luzia/MG e região. Medição de profundidades e representação do relevo submerso em lagos, rios e reservatórios."><link rel="canonical" href="https://hcstopografia25-a11y.github.io/batimetria.html"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Levantamento batimétrico", "description": "Levantamento batimétrico em Santa Luzia/MG e região. Medição de profundidades e representação do relevo submerso em lagos, rios e reservatórios.", "url": "https://hcstopografia25-a11y.github.io/batimetria.html", "provider": {"@type": "Organization", "@id": "https://hcstopografia25-a11y.github.io/#hcs", "name": "HCS Topografia", "url": "https://hcstopografia25-a11y.github.io/", "telephone": "+55 31 99147-1756"}, "areaServed": {"@type": "City", "name": "Santa Luzia, Minas Gerais"}}</script><style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f7f9;
+      color: #1d2935;
+      line-height: 1.6;
+    }
+
+    /* TOPO */
+
+    header {
+      background: #0b2c45;
+      color: white;
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,.15);
+    }
+
+    .marca {
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 22px;
+      font-size: 15px;
+    }
+
+    nav a:hover {
+      color: #55c6e8;
+    }
+
+    /* CAPA */
+
+    .hero {
+      min-height: 620px;
+      background:
+        linear-gradient(rgba(5,31,51,.90), rgba(8,54,80,.86)),
+        linear-gradient(135deg, #0b2c45, #14799a);
+
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 70px 20px;
+    }
+
+    .hero-content {
+      max-width: 850px;
+    }
+
+    .logo-placeholder {
+      width: 170px;
+      height: 170px;
+      margin: 0 auto 25px;
+      border-radius: 50%;
+      border: 3px solid rgba(255,255,255,.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,.08);
+      font-size: 35px;
+      font-weight: bold;
+    }
+.logo-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+    .hero h1 {
+      font-size: 48px;
+      letter-spacing: 2px;
+      margin-bottom: 5px;
+    }
+
+    .hero h2 {
+      font-size: 24px;
+      font-weight: normal;
+      color: #8bdcf2;
+      margin-bottom: 15px;
+    }
+
+    .slogan {
+      font-size: 20px;
+      margin-bottom: 32px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 28px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: .2s;
+    }
+
+    .btn-whatsapp {
+      background: #25D366;
+      color: white;
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-2px);
+      background: #20b958;
+    }
+
+    /* SEÇÕES */
+
+    section {
+      padding: 75px 8%;
+    }
+
+    .titulo {
+      text-align: center;
+      color: #0b2c45;
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .subtitulo {
+      max-width: 760px;
+      margin: 0 auto 45px;
+      text-align: center;
+      color: #64717c;
+    }
+
+    /* SERVIÇOS */
+
+    #servicos {
+      background: white;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .card {
+      background: #f7fafc;
+      padding: 30px 25px;
+      border-radius: 10px;
+      border-top: 4px solid #1589ad;
+      box-shadow: 0 4px 15px rgba(0,0,0,.06);
+      transition: .2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      color: #0b2c45;
+      margin-bottom: 10px;
+    }
+
+    /* SOBRE */
+
+    #sobre {
+      background: #eef3f6;
+    }
+
+    .sobre-box {
+      max-width: 950px;
+      margin: auto;
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 18px rgba(0,0,0,.06);
+    }
+
+    .sobre-box p {
+      margin-bottom: 15px;
+    }
+
+    .credenciais {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .credencial {
+      background: #0b2c45;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      border-radius: 8px;
+    }
+
+    .credencial strong {
+      color: #72d6ee;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* ATENDIMENTO */
+
+    #atendimento {
+      background: white;
+      text-align: center;
+    }
+
+    /* CONTATO */
+
+    #contato {
+      background: #0b2c45;
+      color: white;
+      text-align: center;
+    }
+
+    #contato .titulo {
+      color: white;
+    }
+
+    #contato .subtitulo {
+      color: #cbd8e1;
+    }
+
+    .contato-info {
+      margin: 25px 0;
+      font-size: 18px;
+    }
+
+    .contato-info a {
+      color: #72d6ee;
+      text-decoration: none;
+    }
+
+    footer {
+      background: #071f31;
+      color: #c5d0d8;
+      text-align: center;
+      padding: 25px 15px;
+      font-size: 14px;
+    }
+
+    /* BOTÃO FLUTUANTE */
+
+    .whatsapp-fixo {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #25D366;
+      color: white;
+      text-decoration: none;
+      padding: 14px 18px;
+      border-radius: 50px;
+      font-weight: bold;
+      box-shadow: 0 4px 15px rgba(0,0,0,.25);
+      z-index: 999;
+    }
+
+    /* CELULAR */
+
+    @media (max-width: 700px) {
+
+      header {
+        padding: 15px 20px;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .hero {
+        min-height: 580px;
+      }
+
+      .hero h1 {
+        font-size: 35px;
+      }
+
+      .hero h2 {
+        font-size: 20px;
+      }
+
+      section {
+        padding: 55px 20px;
+      }
+
+      .sobre-box {
+        padding: 25px;
+      }
+
+      .whatsapp-fixo {
+        font-size: 14px;
+      }
+    }
+    /* GALERIA - SERVIÇOS EM CAMPO */
+
+#galeria {
+    background: #f5f7f9;
+}
+
+.galeria-grid {
+    max-width: 1100px;
+    margin: 35px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.galeria-grid img {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.galeria-grid img:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+}
+
+/* GALERIA NO CELULAR */
+@media (max-width: 768px) {
+    .galeria-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .galeria-grid img {
+        height: 300px;
+    }
+}
+
+    /* FOTO AMPLIADA DA GALERIA */
+#foto-ampliada {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+}
+
+#foto-ampliada img {
+    max-width: 90%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+#foto-ampliada span {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 45px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.galeria-grid img {
+    cursor: pointer;
+    transition: transform 0.25s ease;
+}
+
+.galeria-grid img:hover {
+    transform: scale(1.03);
+}
+
+    /* CARTÕES DOS TRABALHOS */
+
+.trabalho {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.trabalho:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.18);
+}
+
+.trabalho img {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    display: block;
+}
+
+.trabalho h3 {
+    color: #0b3048;
+    font-size: 22px;
+    margin: 20px 20px 10px;
+}
+
+.trabalho p {
+    color: #555;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0 20px 22px;
+}
+
+@media (max-width: 768px) {
+    .galeria-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .trabalho img {
+        height: 300px;
+    }
+}
+    /* SETAS DA GALERIA */
+.seta-foto {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10001;
+    background: rgba(0, 0, 0, 0.65);
+    color: white;
+    border: none;
+    width: 55px;
+    height: 70px;
+    border-radius: 10px;
+    font-size: 42px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.seta-esquerda {
+    left: 30px;
+}
+
+.seta-direita {
+    right: 30px;
+}
+
+.seta-foto:hover {
+    background: rgba(0, 0, 0, 0.9);
+}
+
+@media (max-width: 768px) {
+    .seta-foto {
+        width: 45px;
+        height: 60px;
+        font-size: 34px;
+    }
+
+    .seta-esquerda {
+        left: 10px;
+    }
+
+    .seta-direita {
+        right: 10px;
+    }
+}
+    /* MENU MOBILE */
+.menu-mobile {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+
+    header {
+        position: relative;
+    }
+
+    .menu-mobile {
+        display: block;
+        margin-left: auto;
+    }
+
+    header nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #0b3047;
+        flex-direction: column;
+        padding: 15px 0;
+        z-index: 9998;
+        box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+    }
+
+    header nav.menu-aberto {
+        display: flex;
+    }
+
+    header nav a {
+        display: block;
+        width: 100%;
+        padding: 14px 25px;
+        text-align: center;
+        box-sizing: border-box;
+    }
+}
+  
+.service-hero{background:linear-gradient(135deg,#0b2c45,#14799a);color:white;text-align:center;padding:48px 8%;} .service-hero img{width:110px;height:110px;border-radius:50%;object-fit:cover;} .service-hero h1{font-size:clamp(27px,5vw,42px);line-height:1.2;margin:18px 0;} .service-hero p{max-width:740px;margin:0 auto 24px;} .service-content{max-width:900px;margin:30px auto;padding:30px;background:white;border-radius:12px;} .service-content h2{color:#0b2c45;margin:24px 0 8px;} .service-content p{margin-bottom:16px;} .service-content a{color:#0b5875;} .service-content ul{padding-left:24px;} details{padding:12px 0;border-bottom:1px solid #ddd;} summary{cursor:pointer;font-weight:bold;} .home-link{color:white;text-decoration:underline;} @media(max-width:700px){.service-content{margin:15px;padding:20px;}}
+</style></head><body><header><div class="marca">HCS TOPOGRAFIA</div><a class="home-link" href="./#servicos">Serviços</a></header><main><div class="service-hero"><img src="logo.png" alt="Logomarca HCS Topografia"><h1>Levantamento batimétrico em Santa Luzia/MG</h1><p>Medição de profundidades e representação do relevo submerso em lagos, rios e reservatórios.</p><a class="btn btn-whatsapp" href="https://wa.me/5531991471756?text=Ol%C3%A1%20HCS%20Topografia%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20de%20levantamento%20batim%C3%A9trico%20em%20Santa%20Luzia.">Solicitar orçamento pelo WhatsApp</a></div><article class="service-content"><h2>Quando contratar?</h2><p>Para estudos de reservatórios, caracterização de fundos e apoio a projetos que necessitam de informações sobre profundidade.</p><h2>Como é realizado?</h2><p>O método é definido conforme a área, profundidade, condições de navegação e precisão necessária. As medições são associadas ao posicionamento e à referência de nível adotada.</p><h2>O que pode ser entregue?</h2><p>Pontos de profundidade, representação do fundo e estimativas de volume quando previstas e tecnicamente viáveis.</p><h2>Responsabilidade técnica</h2><p>Atendimento por profissional habilitado no sistema CFT/CRT, com emissão de TRT quando aplicável. Atendemos Santa Luzia/MG e região conforme a demanda e disponibilidade.</p><h2>Perguntas frequentes</h2><details><summary>É possível calcular o volume de um reservatório?</summary><p>Sim, quando o levantamento e as referências de nível permitem a modelagem adequada; o cálculo deve fazer parte do escopo.</p></details><details><summary>Como solicitar um orçamento?</summary><p>Envie a localização, a finalidade do serviço, a área aproximada e os documentos ou projetos disponíveis para avaliarmos o escopo.</p></details><h2>Outros serviços</h2><ul><li><a href="levantamento-topografico.html">Levantamento topográfico</a></li><li><a href="./#servicos">Conheça todos os serviços da HCS</a></li></ul><h2>Solicite uma proposta</h2><p>Fale com a HCS para avaliarmos as características do serviço e prepararmos uma proposta técnica.</p><a class="btn btn-whatsapp" style="color:white" href="https://wa.me/5531991471756?text=Ol%C3%A1%20HCS%20Topografia%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20de%20levantamento%20batim%C3%A9trico%20em%20Santa%20Luzia.">Falar com a HCS</a></article></main><footer>© 2026 HCS Topografia — Precisão que gera resultado.<br>WhatsApp: (31) 99147-1756 | hcstopografia25@gmail.com<br><a style="color:#72d6ee" href="./">Voltar à página principal</a></footer><a class="whatsapp-fixo" href="https://wa.me/5531991471756?text=Ol%C3%A1%20HCS%20Topografia%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20de%20levantamento%20batim%C3%A9trico%20em%20Santa%20Luzia.">WhatsApp</a></body></html>
