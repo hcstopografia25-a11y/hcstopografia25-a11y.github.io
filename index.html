@@ -6,7 +6,38 @@
 
   <title>HCS Topografia | Topografia em Santa Luzia e Belo Horizonte</title>
 
-  <meta name="description" content="HCS Topografia em Santa Luzia, Belo Horizonte e região metropolitana. Levantamentos topográficos, demarcação de terrenos, georreferenciamento, locação de obras e plantas para regularização de imóveis. Solicite seu orçamento.">
+  <meta name="description" content="HCS Topografia em Santa Luzia, Belo Horizonte e região. Levantamentos topográficos, demarcação de terrenos, georreferenciamento e locação de obras.">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://hcstopografia25-a11y.github.io/#hcs",
+  "name": "HCS Topografia",
+  "url": "https://hcstopografia25-a11y.github.io/",
+  "logo": "https://hcstopografia25-a11y.github.io/logo.png",
+  "description": "HCS Topografia em Santa Luzia, Belo Horizonte e região. Levantamentos topográficos, demarcação de terrenos, georreferenciamento e locação de obras.",
+  "telephone": "+55 31 99147-1756",
+  "email": "hcstopografia25@gmail.com",
+  "sameAs": [
+    "https://www.instagram.com/hcstopografia/"
+  ],
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Santa Luzia, Minas Gerais"
+    },
+    {
+      "@type": "City",
+      "name": "Belo Horizonte, Minas Gerais"
+    },
+    {
+      "@type": "State",
+      "name": "Minas Gerais"
+    }
+  ]
+}
+  </script>
 
   <style>
     * {
@@ -698,10 +729,10 @@
          alt="Levantamento com GNSS">
 
     <div class="fotos-extras" style="display:none;">
-        <img src="WhatsApp%20Image%202026-09-21%20at%2011.23.06%20(2).jpeg">
-        <img src="WhatsApp%20Image%202026-09-21%20at%2011.23.06%20(3).jpeg">
-        <img src="WhatsApp%20Image%202026-09-21%20at%2011.23.06.jpeg">
-        <img src="WhatsApp%20Image%202026-09-21%20at%2011.23.07.jpeg">
+        <img src="WhatsApp%20Image%202026-09-21%20at%2011.23.06%20(2).jpeg" alt="Registro de atividade de levantamento com GNSS">
+        <img src="WhatsApp%20Image%202026-09-21%20at%2011.23.06%20(3).jpeg" alt="Registro de atividade de levantamento com GNSS">
+        <img src="WhatsApp%20Image%202026-09-21%20at%2011.23.06.jpeg" alt="Registro de atividade de levantamento com GNSS">
+        <img src="WhatsApp%20Image%202026-09-21%20at%2011.23.07.jpeg" alt="Registro de atividade de levantamento com GNSS">
     </div>
 
     <h3>Levantamento com GNSS</h3>
@@ -722,7 +753,7 @@
          alt="Levantamento batimétrico">
 
     <div class="fotos-extras" style="display:none;">
-        <img src="apache+hudson.jpeg">
+        <img src="apache+hudson.jpeg" alt="Registro de levantamento batimétrico">
         <video src="apache.mp4" controls></video>
     </div>
 
@@ -934,7 +965,8 @@
             // Foto principal
             midiasAtuais.push({
                 tipo: 'imagem',
-                src: fotoPrincipal.src
+                src: fotoPrincipal.src,
+                alt: fotoPrincipal.alt
             });
 
             // Fotos e vídeos extras do mesmo card
@@ -952,7 +984,8 @@
                 } else {
                     midiasAtuais.push({
                         tipo: 'imagem',
-                        src: item.src
+                        src: item.src,
+                        alt: item.alt
                     });
                 }
 
@@ -1001,6 +1034,7 @@
 
             imagemAmpliada.style.display = 'block';
             imagemAmpliada.src = midia.src;
+            imagemAmpliada.alt = midia.alt || "Trabalho HCS Topografia";
         }
     }
 
