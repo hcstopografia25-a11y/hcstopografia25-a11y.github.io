@@ -1,0 +1,96 @@
+name: IndexNow - HCS Topografia
+
+on:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Notificar IndexNow
+        env:
+          HOST: hcstopografia25-a11y.github.io
+          KEY: 4dd2c8eb7d4e4a6ab64cd15bb1f9aa71
+          EVENT: ${{ github.event_name }}
+          SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import json
+          import subprocess
+          import urllib.request
+
+          host = os.environ["HOST"]
+          key = os.environ["KEY"]
+          base = "https://" + host + "/"
+
+          pages = [
+              "index.html",
+              "medicao-de-terrenos.html",
+              "divisao-de-terrenos.html",
+              "topografia-para-usucapiao.html",
+              "locacao-de-obras.html",
+              "levantamento-topografico.html",
+              "levantamento-planialtimetrico.html",
+              "demarcacao-de-lotes.html",
+              "georreferenciamento.html",
+              "levantamento-com-drone.html",
+              "batimetria.html",
+              "regularizacao-de-imoveis.html"
+          ]
+
+          if os.environ["EVENT"] != "workflow_dispatch":
+              sha = os.environ["SHA"]
+              changed = subprocess.check_output(
+                  ["git", "diff", "--name-only",
+                   sha + "^", sha],
+                  text=True
+              ).splitlines()
+              pages = [p for p in pages if p in changed]
+
+          urls = [
+              base if p == "index.html" else base + p
+              for p in pages
+          ]
+
+          if not urls:
+              print("Nenhuma pagina alterada.")
+              raise SystemExit(0)
+
+          payload = {
+              "host": host,
+              "key": key,
+              "keyLocation": base + key + ".txt",
+              "urlList": urls
+          }
+
+          request = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json"},
+              method="POST"
+          )
+
+          with urllib.request.urlopen(request, timeout=60) as response:
+              print("Status HTTP:", response.status)
+              print("URLs enviadas:", len(urls))
+              for url in urls:
+                  print(url)
+
+              if response.status not in (200, 202):
+                  raise SystemExit(1)
+          PY
